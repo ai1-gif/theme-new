@@ -1,0 +1,230 @@
+/* =========================================
+   File: assets/css/pages/join.css (最终修正版)
+   ========================================= */
+
+/* 1. 基础背景设置 */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Pretendard', sans-serif;
+    overflow-x: hidden; /* 防止背景图太宽出现横向滚动条 */
+}
+
+/* 2. 布局容器 (Flexbox 实现全屏垂直居中) */
+.app-layout {
+    min-height: 100vh;
+    padding-top: 90px; /* Header 占位 */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.app-main {
+    flex: 1; /* 自动撑满剩余高度 */
+    display: flex;
+    align-items: center; /* ✅ 核心：让内部内容(卡片)垂直居中 */
+    justify-content: center; /* 水平居中 */
+    width: 100%;
+    position: relative; /* 作为背景条的定位参考点 */
+    padding: 40px 20px;
+    margin-left: 0px
+}
+
+/* 3. ✅ 背景装饰条 (严格对齐设计稿) */
+.bg-deco-strip {
+    /* 1. 定位：垂直居中，左右撑满 */
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    
+    /* 2. 高度：保持您设计稿的高度 */
+    height: 567px; 
+    
+    /* 3. 垂直居中修正 (只移动 Y 轴，因为 X 轴已经由 left:0 width:100% 定好了) */
+    transform: translateY(-50%);
+    
+    z-index: 0;
+    pointer-events: none; /* 鼠标穿透 */
+
+    /* ✅ 4. 核心魔法：多重背景 (Gradient + Image) */
+    /* 逻辑：在图片上面盖一层渐变，把上下边缘“涂”成黑色 */
+    background: 
+        /* 第一层：上下渐变遮罩 */
+        linear-gradient(to bottom, 
+            #0d0d0d 0%,           /* 顶部：纯黑 (与body背景一致) */
+            rgba(13,13,13,0) 20%, /* 中间偏上：透明 (露出图片) */
+            rgba(13,13,13,0) 80%, /* 中间偏下：透明 (露出图片) */
+            #0d0d0d 100%          /* 底部：纯黑 */
+        ),
+        /* 第二层：您的背景图 */
+        url('../../img/sport-bg.png') no-repeat center center;
+
+    /* ✅ 5. 背景尺寸 */
+    /* 第一层渐变：撑满容器; 第二层图片：Cover (宽适应，高裁切) */
+    background-size: 100% 100%, cover;
+}
+
+/* 4. 卡片容器 (放在背景条之上) */
+.join-card-container {
+    position: relative;
+    z-index: 1; /* 确保卡片浮在背景条上面 */
+    
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1100px; /* 1032px + padding */
+}
+
+/* 5. 玻璃卡片 (Glass Layout) - 您的参数 */
+.glass-card {
+    width: 500px; /* 约等于设计稿的 1032px / 2 */
+    height: 427px;
+    border-radius: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    
+    padding: 40px 32px; 
+    box-sizing: border-box;
+    
+    background: rgba(30, 30, 30, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* 6. 图标区域 */
+.icon-wrapper {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+}
+
+.main-icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-icon-circle img, .main-icon-circle svg {
+    width: 36px;
+    height: 36px;
+}
+
+.badge-icon {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 26px;
+    height: 26px;
+}
+
+/* 7. 文字内容 */
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.card-title {
+    font-family: 'GmarketSans', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    margin: 0;
+}
+
+.title-green { color: #00FF7F; }
+.title-blue { color: #448AFF; }
+
+.card-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #ccc;
+    word-break: keep-all;
+}
+
+/* 8. 按钮 */
+.btn-glass-action {
+    width: 100%;
+    height: 56px;
+    border-radius: 12px;
+    font-family: 'GmarketSans', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    margin-top: auto;
+}
+
+.btn-glass-action:hover { opacity: 0.9; }
+.bg-green { background-color: #00FF7F; color: #000; }
+.bg-blue { background-color: #2962FF; color: #fff; }
+
+/* 9. 页脚微调 */
+.site-footer {
+    padding: 40px 0;
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    width: 100%;
+    position: relative;
+    z-index: 2; /* 确保 Footer 在最上层 */
+}
+
+/* --- 响应式适配 --- */
+@media screen and (max-width: 1024px) {
+    .app-layout { padding-top: 100px; }
+    
+    .join-card-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .glass-card {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        min-height: 380px;
+    }
+    
+    /* 手机端背景条调整 */
+    .bg-deco-strip {
+        width: 100%; /* 手机上不要撑太宽，截断即可 */
+        height: 100%; /* 或者让它铺满背景 */
+        background-size: cover;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .bg-deco-strip {
+        /* 手机上图片太宽，cover 可能会只显示中间一点点 */
+        /* 如果希望手机上能看到更多两边的内容，可以改为 contain，或者保持 cover */
+        background-size: 100% 100%, cover; 
+        
+        /* 手机上可能需要增加高度，因为卡片变为了上下排列 */
+        height: 800px; 
+    }
+}

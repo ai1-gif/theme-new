@@ -1,0 +1,14 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#clip0_559_7156)">
+<rect width="32" height="32" fill="url(#pattern0_559_7156)"/>
+</g>
+<defs>
+<pattern id="pattern0_559_7156" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_559_7156" transform="scale(0.0208333)"/>
+</pattern>
+<clipPath id="clip0_559_7156">
+<rect width="32" height="32" fill="white"/>
+</clipPath>
+<image id="image0_559_7156" width="48" height="48" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAADz0lEQVR4nO2Z2UuVQRiHu4uCIuqiy4juiqAu+gu6DaxsE1soK7NFLc1MLbPdNlssw8i2U5G0HdNso8V2w7CNLroIugjqn3hi4CcMH31n5hwblTgDw3znzPed7/m98877vsMZNizbsi3bMm7ANOA08AT4DfwCfgI/gO/AN+Ar8AX4DHxS7wWagFJgwmCAjwbqgBfANaAReAN8BN4Db4GXwDOJe6LrLuA50AHsAg4CJ4A8YMRAwc8GHgN3gVPAMeAocN0T3ohuAXYAtRr36XpGSPCpsrYBOQcct+Ab1B97wN/T6hng7UANUA1sA3YCBcD4fwk+Si8zLnJT7hKFPwwc0nedDvh9f4GvArYClRq3ADOB4f2Fz9XLHwLN8tc4eOPPB9TNCrVLxFP5fEuM5ass+ApgM1CuXgRMyQR8MtAGvAIuAic94etl4b3AHmC33KLO8nkf+DJgE7BRo9nkY9OB7wZua5MOFnwpUAIU63qDlwggASSHEPwGYL0+5/gI6Ja/DyX4terFPgJ6hyB8EbDGPOMjoGeIwheaZ3xdqD/wZrys+G8y8zvgAXBGIjKFX+W7Aq/7AV+v503x9sES8FYhuV0ZNxP4lSbB+Qh4qGybieVTwXcpsd3UCqQLb8YSHwENcoF0ff6yB/wj4D5wJE34As3P9REwSUnsgkT4btiuCHzSmmu14E1ZcSkN+JWaN/eOcwqQiIkCvaXE1igBqaJNT8TyO6wNW2PBmxLlhgN+tb4r1fPzvOEjQsYAswR8xREquyNuU2tFm2oLPql9kDLaAIuA6cDItMFjxCQccf5BxOdbrblLFnxSBWL/ok0GAs47klRzzIa1LZ/Udb1jw1aGEHDWkWGrBOeCT8j6cfArQglodpQHlYpeqeDb5E7rUsAvD+VCTY7aptED3vQ7imhx8MvM74YQcMJRmN2IwJ+1olCLBd8uN4qDXxpKQIOjquyIWH6zFSo3WfAdmo+DX2LeEULAIUdJ3BZxm3IrVG604PtExsEvNoYKIWC/o55PRHy+xTqYn7Pg7+reOPj8UCuwx3EYORizYdsj8J2qqeLg80KtQJ3jMFKqitQFf1XuEwdvSoiaEAK2eZykyiQiFfxaB/xC864QArZ6nqTWqVRIWKuRkNsUeMAvMPkmhICKDI+BqaJN/l/g54dagfIBgs81JUsoAQMBPzeUgLIBgp9jIl4IAcUSEBp+fqg8MEcuFBJ+tn4vP4SAcbJ+iQSEsHyhsv2Yfy7A+ncyRyvRl5Ur9JdQ36Fmi3JG3ymt2hprlBC3a6xVr9NcfjD4bMu2/7T9Ab9jHWevX1AXAAAAAElFTkSuQmCC"/>
+</defs>
+</svg>

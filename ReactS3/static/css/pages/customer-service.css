@@ -1,0 +1,824 @@
+
+/* =========================================
+   1. 基础重置与全局字体
+   ========================================= */
+/* =========================================
+   1. 基础重置与全局字体
+   ========================================= */
+/* Fonts loaded globally via theme-default.css */
+
+body {
+    background-color: var(--bg-body, #0f1115);
+    color: #fff;
+    margin: 0;
+}
+
+.app-layout {
+    display: flex;
+    padding-top: 70px;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.app-main {
+    margin-left: 156px;
+    flex: 1;
+}
+
+/* =========================================
+   2. 通用布局容器
+   ========================================= */
+.mypage-wrapper {
+    width: 100%;
+    max-width: 1380px;
+    margin: 40px auto 100px;
+    box-sizing: border-box;
+}
+
+.mypage-breadcrumb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.my-page-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    color: #fff;
+}
+
+.home-my-path {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 12px;
+    color: #A0AEC0;
+    margin-top: 8px;
+}
+
+.sub-container {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    align-items: flex-start;
+}
+
+/* 右侧内容区载体 */
+.mypage-right-contents {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 24px;
+    min-width: 0; 
+}
+
+/* =========================================
+   3. 左侧菜单样式 (包含头像防塌缩修复)
+   ========================================= */
+.mypage-left-menu {
+    display: flex;
+    width: 196px;
+    padding: 24px 20px;
+    flex-direction: column;
+    align-items: stretch; 
+    gap: 21px;
+    flex-shrink: 0;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 1px 1px 0 rgba(255, 255, 255, 0.25) inset;
+    box-sizing: border-box;
+}
+
+.profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* 🌟 PC端：头像和名字垂直居中排列 🌟 */
+.profile-info-row {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    gap: 12px; 
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+/* 🌟 头像框防塌缩锁死 🌟 */
+.avatar-wrapper {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    min-width: 80px; 
+    flex-shrink: 0;
+}
+
+/* 🌟 头像保底背景 🌟 */
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #333; 
+    display: block;
+}
+
+.edit-icon-wrapper {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    background: #111;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2; 
+}
+
+.edit-icon-wrapper img { width: 12px; height: 12px; }
+
+.username-text {
+    color: #FFF;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.bell-icon { width: 20px; height: 20px; cursor: pointer; }
+
+.profile-action-btns {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+}
+
+.btn-profile-action {
+    display: flex;
+    height: 36px;
+    padding: 0 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex: 1 0 0; 
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #242424;
+    color: #FFF;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    line-height: 1;
+}
+
+.btn-profile-action:hover { background: #333333; }
+
+.menu-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.menu-group { display: flex; flex-direction: column; gap: 16px; }
+.menu-group-single { display: flex; align-items: center; }
+
+.menu-group-title {
+    color: #FFF;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: default;
+}
+
+.menu-list { display: flex; flex-direction: column; gap: 12px; }
+
+.menu-item {
+    color: #B6B6B6; 
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.menu-item:hover { color: #FFF; }
+
+/* =========================================
+   4. 底部通用样式
+   ========================================= */
+.bottom-bg {
+    position: relative !important;
+    width: 100% !important;
+    z-index: 0 !important;
+    padding-top: 60px !important;
+    padding-bottom: 80px !important;
+}
+
+.bottom-bg::before {
+    content: '' !important;
+    position: absolute !important;
+    z-index: -1 !important; 
+    top: 0 !important;
+    bottom: 0 !important;
+    left: -9999px !important;
+    right: -9999px !important;
+    background-image: 
+        linear-gradient(to bottom, rgba(18,18,18,0) 0%, rgba(18,18,18,0.8) 100%),
+        url('/static/img/bottom-bg.jpg')!important; 
+    background-size: 3200px auto !important; 
+    background-position: center bottom !important; 
+    background-repeat: no-repeat !important;
+}
+
+.site-footer {
+    width: 100%;
+    padding: 64px 0;
+    background-color: var(--grey-900);
+}
+
+.footer-container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   🔥 Notice Board (公告板) 专属样式 🔥
+   ========================================= */
+:root {
+    --n-border: 1px solid #4F4F4F;
+    --th-bg: rgba(255, 255, 255, 0.15);
+    --th-border-r: 1px solid rgba(26, 27, 29, 0.50);
+}
+
+.notice-board-card {
+    display: flex;
+    padding: 32px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    align-self: stretch;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 1px 1px 0 rgba(255, 255, 255, 0.25) inset;
+    box-sizing: border-box;
+}
+
+/* 顶部与搜索区域 */
+.notice-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.notice-main-title {
+    color: var(--grey-50, #EFEFEF);
+    font-family: 'Pretendard', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.notice-search-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.search-input-box {
+    display: flex;
+    width: 260px;
+    height: 54px;
+    padding: 16px 20px;
+    align-items: center;
+    border-radius: 8px;
+    border: 1px solid var(--grey-500, #616161);
+    background: rgba(23, 27, 28, 0.80);
+    box-sizing: border-box;
+}
+
+.search-input-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #FFF;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px;
+}
+.search-input-box input::placeholder { color: #666; }
+
+.btn-search-green {
+    display: flex;
+    height: 54px;
+    min-width: 100px;
+    padding: 12px 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    background: var(--green-500, #0DEB70);
+    color: var(--grey-950, #000);
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+}
+.btn-search-green:hover { opacity: 0.8; }
+
+/* PC 端分类 Tabs */
+.notice-category-tabs { 
+    display: flex; 
+    align-items: center; 
+    flex-wrap: wrap; 
+    gap: 8px; 
+    width: 100%; 
+    margin-bottom: 8px; 
+}
+
+.category-tabs {
+    display: flex;
+    flex-wrap: wrap; /* PC 允许换行 */
+    gap: 10px;
+    margin-bottom: 25px;
+    width: 100%;
+}
+.n-tab {
+    display: flex;
+    height: 56px;
+    min-width: 100px;
+    padding: 12px 20px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--grey-300, #959595);
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.n-tab.active {
+    opacity: 1 !important;             
+    color: var(--green-500, #0DEB70) !important; 
+    border: 1px solid var(--green-500, #0DEB70) !important; /* PC 端保留边框 */
+    background: rgba(255, 255, 255, 0.10) !important; /* PC 端保留背景 */
+    font-weight: 700;
+}
+
+/* 公告表格核心逻辑 */
+.n-table {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.n-row {
+    display: grid !important;
+    /* 按照你的 Figma 宽度分配：NO(80px) | Cat(140px) | Title(自适应占满 1fr) | Date(120px) */
+    grid-template-columns: 80px 140px 1fr 120px !important;
+    width: 100% !important; 
+    align-items: center !important;
+}
+
+
+/* 🌟 PC 兼容关键：让新加的包装盒失效，直接透出单元格参与 4 列 Flex 布局 🌟 */
+.n-row-wrapper, 
+.n-row-top, 
+.n-top-left-group, 
+.n-row-bottom {
+    display: contents; 
+}
+
+/* 表头 th */
+.n-header {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-top: 1px solid #4F4F4F !important;
+}
+.n-header .n-col {
+    border-right: 1px solid rgba(26, 27, 29, 0.50) !important; /* 表头专有的分割线 */
+    color: #EFEFEF !important;
+    font-weight: 700 !important;
+}
+
+.n-col {
+    display: flex !important;
+    align-items: center !important;
+    height: 60px !important;
+    border: none !important; /* 列表行不需要竖向分割线 */
+}
+.n-header .n-col:last-child { border-right: none; }
+
+/* 普通单元格 td */
+.n-col { display: flex; height: 54px; padding: 12px 8px; align-items: center; box-sizing: border-box; font-family: 'Pretendard', sans-serif; font-size: 14px; }
+.n-item-group .n-col:last-child { border-right: 1px solid #4F4F4F; }
+.n-item-group .n-row { border-bottom: 1px solid #4F4F4F !important; }
+.n-item-group .n-col { border: none !important; }
+
+/* 列宽分配与文字颜色 */
+.n-col-no { 
+    order: 1 !important; 
+    width: 80px !important; min-width: 80px !important; 
+    justify-content: center !important;
+    color: var(--grey-50, #EFEFEF) !important; }
+.n-col-cat { order: 2 !important; 
+    width: 140px !important; min-width: 140px !important; 
+    justify-content: center !important; color: var(--grey-50, #EFEFEF) !important; }
+.n-col-title { 
+    order: 3 !important; 
+    flex: 1 !important; 
+    justify-content: flex-start !important; 
+    padding: 0 16px !important; 
+}
+.n-col-date { order: 4 !important; 
+    width: 120px !important; min-width: 120px !important; 
+    justify-content: center !important;color: var(--grey-200, #B6B6B6) !important; }
+
+/* 标题对齐 */
+.badge-zone {
+    width: 52px;     
+    flex-shrink: 0;  
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.title-text {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #FFFFFF !important; 
+}
+
+
+
+.n-content-box {
+    display: none;
+}
+
+/* 1. 分类小标题 */
+.nc-category {
+    color: rgba(255, 255, 255, 0.70);
+    text-align: center; /* 如果你想靠左，删掉这行 */
+    font-family: 'Pretendard', sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin-bottom: 8px; /* 与大标题的间距 */
+}
+
+/* 2. 核心大标题 */
+.nc-title {
+    color: #FFF;
+    text-align: center; /* 如果你想靠左，删掉这行 */
+    font-family: 'Pretendard', sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-bottom: 32px; /* 与下方正文拉开距离 */
+}
+
+/* 3. 正文内容 */
+.nc-body {
+    color: #FFF;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.6; /* 稍微增加行高，提升阅读体验 */
+    text-align: left; /* 正文强制靠左 */
+}
+
+.nc-category, .nc-title {
+    margin-bottom: 0 !important;
+    text-align: left !important; /* 配合父级的 flex-start 靠左对齐 */
+}
+
+.nc-body p {
+    margin-top: 0;
+    margin-bottom: 20px; /* 段落之间的间距保留 */
+}
+.nc-body p:last-child {
+    margin-bottom: 0;
+}
+
+.n-item-group.active .n-content-box {
+    display: flex !important;
+    padding: 16px 24px !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 24px !important;
+    flex: 1 0 0 !important;
+    
+    /* 🌟 只有这里应用你发来的背景色 */
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.20) 100%), #353535 !important;
+    
+    border-bottom: 1px solid #4F4F4F !important; /* 把底线画在 content 的最下面 */
+    box-sizing: border-box;
+    width: 100%;
+}
+.n-item-group.active .n-row {
+    background: transparent !important; /* 强制保持透明，去你的变色 */
+    border-bottom: none !important;     /* 展开时去掉标题行底部的线，让它和内容连为一体 */
+}
+.n-item-group.active .n-col { border-bottom: none; }
+
+/* 徽章 */
+.badge-red { display: inline-flex; padding: 2px 6px; border-radius: 4px; background: #E53935; color: #FFF; font-size: 12px; font-weight: 700; line-height: 1; }
+.badge-grey { display: inline-flex; padding: 2px 6px; border-radius: 4px; border: 1px solid #666; color: #B6B6B6; background: rgba(255,255,255,0.05); font-size: 12px; font-weight: 700; line-height: 1; }
+.badge-new { display: inline-flex; width: 16px; height: 16px; align-items: center; justify-content: center; border-radius: 4px; background: #0035F8; color: #FFF; font-size: 10px; font-weight: 700; margin-left: 4px; }
+.pin-green { fill: var(--green-500, #0DEB70); }
+
+/* 分页器 */
+.n-pagination {
+    display: flex;
+    padding: 32px 0 16px 0;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    align-self: stretch;
+    width: 100%;
+}
+.n-page-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: var(--grey-50, #EFEFEF); 
+    font-family: 'Pretendard', sans-serif;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    transition: color 0.2s ease;
+}
+.tab-btn {
+    background-color: #333333; 
+    border: 1px solid transparent;
+    color: #EFEFEF;
+    padding: 10px 24px;
+    border-radius: 100px; /* 胶囊圆角 */
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap; /* 胶囊内文字不换行 */
+}
+
+.tab-btn.active {
+    background-color: rgba(0, 200, 83, 0.1); /* 轻微绿色背景 */
+    border: 1px solid var(--primary-green, #00c853);
+    color: var(--primary-green, #00c853);
+    font-weight: 700;
+}
+
+.tab-btn::after {
+    display: none !important;
+}
+.n-item-group { width: 100% !important; }
+
+
+.n-page-btn.active { color: var(--green-500, #0DEB70); font-weight: 700; }
+.n-page-btn svg, .n-page-btn img { width: 24px; height: 24px; display: block; }
+.n-page-btn:hover:not(.active) { opacity: 0.8; }
+
+/* =========================================
+   📱 5. Mobile 响应式适配
+   ========================================= */
+@media screen and (max-width: 768px) {
+    /* 隐藏表头和搜索 */
+
+    .tab-btn.n-tab {
+        border-bottom: 2px solid transparent !important; /* 预留底部线条空间 */
+        padding: 0 4px 8px 4px !important;               /* 调整文字与底线的距离 */
+        border-radius: 0 !important;                     /* 彻底干掉胶囊圆角 */
+        background: transparent !important;              /* 彻底干掉胶囊背景 */
+    }
+    .tab-btn.n-tab.active {
+        border-bottom: 2px solid var(--primary-green, #0DEB70) !important; /* 🌟 强制显示绿色下划线 */
+        color: var(--primary-green, #00c853) !important;
+    }
+    .tab-btn.n-tab::after { display: none !important; }  /* 清除可能存在的伪元素干扰 */
+
+
+    /* 2. 修复列表全部居中打架的问题 */
+    
+    /* 杀掉 PC 端的 align-items: center，防止上下堆叠时被挤到屏幕中间 */
+    .n-row, .n-row.n-main-row {
+        align-items: stretch !important; 
+    }
+
+    /* 确保包装盒占据 100% 宽度，且内部元素靠左 */
+.n-row-wrapper { display: flex !important; flex-direction: column !important; width: 100% !important; }
+
+    /* 强制图钉和分类在同一行横向排列 */
+    .n-top-left-group {
+        display: flex !important;
+        flex-direction: row !important; 
+        align-items: center !important;
+        justify-content: flex-start !important;
+    }
+
+
+    .notice-header-row, 
+    .n-header { 
+        display: none !important; 
+    }
+.category-tabs {
+        display: flex !important;
+        flex-wrap: nowrap !important; /* 🌟 强制不换行，让它出格 */
+        overflow-x: auto !important;  /* 🌟 允许横向滑动显示出位的部分 */
+        -webkit-overflow-scrolling: touch; /* 丝滑滑动 */
+        gap: 24px !important;
+        padding-bottom: 0 !important;
+        margin-bottom: 20px !important;
+        border-bottom: 1px solid #333 !important; /* 底部基准线 */
+        width: 100% !important;
+    }
+    
+    /* 隐藏横向滚动条 */
+    .category-tabs::-webkit-scrollbar { display: none; } 
+
+    .tab-btn {
+        flex: 0 0 auto !important; /* 🌟 最关键：绝对不允许压缩，保持原宽出格 */
+        background-color: transparent !important; /* 剥离胶囊背景 */
+        border: none !important;                  /* 剥离胶囊边框 */
+        border-radius: 0 !important;              /* 剥离圆角 */
+        padding: 0 0 12px 0 !important;           /* 留出下方空间给下划线 */
+        font-size: 16px !important;
+        color: #A0A0A0 !important;                /* 未选中变灰 */
+        position: relative;
+    }
+
+    .tab-btn.active {
+        color: var(--primary-green, #00c853) !important;
+        font-weight: 700 !important;
+        background-color: transparent !important;
+    }
+
+    /* 🌟 手机端专属：选中状态的底部绿色下划线 */
+    .tab-btn.active::after {
+        display: block !important;
+        content: '';
+        position: absolute;
+        bottom: -1px; /* 贴紧底部基准线 */
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: var(--primary-green, #00c853);
+    }
+    /* 🌟 核心：横向滑动 Tabs */
+    .notice-category-tabs {
+        display: flex !important;
+        align-items: center;
+        gap: 24px !important;              /* 锁定 24px 间距 */
+        align-self: stretch;
+        flex-wrap: nowrap !important;      /* 禁止换行 */
+        overflow-x: auto !important;       /* 开启横滑 */
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch; /* 丝滑滚动体验 */
+        padding-bottom: 12px;
+        border-bottom: none !important;    
+    }
+    
+    /* 隐藏滚动条让视觉更干净 */
+    .notice-category-tabs::-webkit-scrollbar { display: none; } 
+    
+    /* 手机端 Tab 字体与状态 */
+    .n-tab {
+        all: unset;                        /* 清除 PC 端的圆角和背景 */
+        display: block;
+        color: #FFFFFF !important;
+        font-family: 'Pretendard', sans-serif;
+        font-size: 16px !important;        /* 锁定 16px */
+        font-weight: 700 !important;       /* Bold */
+        opacity: 0.7;                      /* 默认 0.7 透明度 */
+        cursor: pointer;
+        flex-shrink: 0;                    /* 防止被挤压 */
+    }
+    
+    .n-tab.active {
+        opacity: 1 !important;             
+        color: var(--green-500, #0DEB70) !important; /* 选中变绿 */
+        border: none !important;
+        background: transparent !important;
+    }
+
+    /* 🌟 核心：列表行布局重组 (恢复分层包装盒) */
+.n-row { display: flex !important; flex-direction: column !important; }
+.n-row.n-header {
+        display: none !important;
+    }
+    /* 顶部行：1、2 在左，4 在右 */
+.n-row-top { display: flex !important; justify-content: space-between !important; width: 100% !important; }
+    .n-top-left {
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* 手机端取消列边框和 padding */
+    .n-col-no, .n-col-cat {
+        width: auto !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        color: var(--text-basic, #EFEFEF) !important; 
+        font-size: 14px;
+    }
+
+    .n-col-date {
+        width: auto !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        color: var(--grey-200, #B6B6B6) !important;
+        font-size: 13px;
+    }
+
+.n-top-left-group { display: flex !important; align-items: center !important; gap: 8px !important; }
+
+    /* 底部行：占据整行，靠左对齐 */
+.n-row-bottom { display: flex !important; width: 100% !important; }
+    .n-col-title {
+        width: 100% !important;
+        padding: 0 !important;
+        border: none !important;
+        display: flex !important;
+    }
+
+    .n-col-no, .n-col-cat, .n-col-title {
+        justify-content: flex-start !important;
+        text-align: left !important;
+    }
+
+    /* 确保日期永远靠右 */
+    .n-col-date {
+        justify-content: flex-end !important;
+        text-align: right !important;
+    }
+    
+    /* 标题允许换行 */
+    .title-text {
+        color: #FFFFFF !important;
+        font-size: 16px !important;
+        white-space: normal !important; 
+        line-height: 1.4;
+    }
+
+    /* 详情页间距修正 */
+.n-content-box {
+        padding: 24px 20px !important; /* 手机端内边距缩小 */
+    }
+    .nc-category {
+        text-align: left !important; /* 手机端通常强制靠左显示 */
+    }
+    .nc-title {
+        text-align: left !important;
+        font-size: 15px; /* 手机端标题稍微缩小一点 */
+    }
+    
+    /* 其他页面布局重置 (保持原状) */
+    .app-main { margin-left: 0 !important; padding: 16px 40px !important; }
+    .sub-container { flex-direction: column; }
+    .mypage-left-menu { width: 100% !important; padding: 24px 16px !important; margin-bottom: 24px; }
+    .profile-section { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; width: 100%; }
+    .profile-info-row { flex-direction: row; gap: 16px; margin-bottom: 20px; }
+    .profile-action-btns { width: 100%; display: flex; gap: 8px; }
+    .menu-divider, .menu-group, .menu-group-single { display: none !important; }
+    .my-page-title { font-size: 24px; }
+    .notice-board-card { padding: 24px 16px; }
+    .notice-search-wrap { width: 100%; flex-direction: column; }
+    .search-input-box, .btn-search-green { width: 100%; }
+
+    .n-item-group .n-row {
+    border-bottom: 1px solid #4F4F4F !important; /* 只保留整行的底部横线 */
+    align-items: center !important;
+}
+.n-item-group .n-col {
+    border-bottom: none !important; /* 杀掉单元格自带的底边框，防止粗细不均 */
+    height: 60px !important;        /* 统一行高 */
+}
+.n-col-no, .n-col-cat, .n-col-title, .n-col-date {
+        grid-column: auto !important; 
+    }
+
+    .n-item-group{
+        width:100%;
+    }
+}

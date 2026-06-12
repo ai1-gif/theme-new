@@ -1,0 +1,648 @@
+/* ==========================================================================
+   [EXTRACTABLE TO: mypage-layout.css]
+   PART 1: BASE & TYPOGRAPHY
+   ========================================================================== */
+/* Fonts loaded globally via theme-default.css */
+
+body {
+    background-color: var(--bg-body, #0f1115);
+    color: #fff;
+    margin: 0;
+}
+
+.app-layout {
+    display: flex;
+    padding-top: 70px;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.app-main {
+    margin-left: 156px;
+    flex: 1;
+}
+
+/* ==========================================================================
+   [EXTRACTABLE TO: mypage-layout.css]
+   PART 2: MYPAGE GLOBAL LAYOUT
+   ========================================================================== */
+.mypage-wrapper {
+    width: 100%;
+    max-width: 1380px;
+    margin: 40px auto 100px;
+    box-sizing: border-box;
+}
+
+.mypage-breadcrumb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.my-page-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    color: #fff;
+}
+
+.home-my-path {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 12px;
+    color: #A0AEC0;
+    margin-top: 8px;
+}
+
+.sub-container {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.mypage-right-contents {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 24px;
+    min-width: 0; 
+}
+
+
+/* ==========================================================================
+   [EXTRACTABLE TO: mypage-layout.css]
+   PART 3: SIDEBAR & PROFILE
+   ========================================================================== */
+.mypage-left-menu {
+    display: flex;
+    width: 196px;
+    padding: 24px 20px;
+    flex-direction: column;
+    align-items: stretch; 
+    gap: 21px;
+    flex-shrink: 0;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 1px 1px 0 rgba(255, 255, 255, 0.25) inset;
+    box-sizing: border-box;
+}
+
+.profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.profile-info-row {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    gap: 12px; 
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    min-width: 80px; 
+    flex-shrink: 0;
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #333; 
+    display: block;
+}
+
+.edit-icon-wrapper {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    background: #111;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2; 
+}
+
+.edit-icon-wrapper img { width: 12px; height: 12px; }
+
+.status-badge {
+    position: absolute;
+    top: 50%;
+    right: -20px;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background: #5A7BFA; 
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFF;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.username-text {
+    color: #FFF;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.bell-icon { width: 20px; height: 20px; cursor: pointer; }
+
+.profile-action-btns {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+}
+
+.btn-profile-action {
+    display: flex;
+    height: 36px;
+    padding: 0 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex: 1 0 0; 
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #242424;
+    color: #FFF;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    line-height: 1;
+}
+
+.btn-profile-action:hover { background: #333333; }
+
+.menu-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.menu-group { display: flex; flex-direction: column; gap: 16px; }
+.menu-group-single { display: flex; align-items: center; }
+
+.menu-group-title {
+    color: #FFF;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: default;
+}
+
+.menu-list { display: flex; flex-direction: column; gap: 12px; }
+
+.menu-item {
+    color: #B6B6B6; 
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.menu-item:hover { color: #FFF; }
+
+
+/* ==========================================================================
+   [EXTRACTABLE TO: mypage-layout.css]
+   PART 4: FOOTER & BOTTOM BACKGROUND
+   ========================================================================== */
+.bottom-bg {
+    position: relative !important;
+    width: 100% !important;
+    z-index: 0 !important;
+    padding-top: 60px !important;
+    padding-bottom: 80px !important;
+}
+
+.bottom-bg::before {
+    content: '' !important;
+    position: absolute !important;
+    z-index: -1 !important; 
+    top: 0 !important;
+    bottom: 0 !important;
+    left: -9999px !important;
+    right: -9999px !important;
+    background-image: 
+        linear-gradient(to bottom, rgba(18,18,18,0) 0%, rgba(18,18,18,0.8) 100%),
+        url('/static/img/bottom-bg.jpg')!important; 
+    background-size: 3200px auto !important; 
+    background-position: center bottom !important; 
+    background-repeat: no-repeat !important;
+}
+
+.site-footer {
+    width: 100%;
+    padding: 64px 0;
+    background-color: var(--grey-900);
+}
+
+.footer-container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+
+/* ==========================================================================
+   [SPECIFIC TO: mypage-edit.css]
+   PART 5: EDIT PROFILE FORM STYLES
+   ========================================================================== */
+
+/* --- 5.1 Form Container & Title --- */
+.edit-info-card {
+    display: flex;
+    max-width: 1160px; 
+    width: 100%;       
+    padding: 32px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 1px 1px 0 rgba(255, 255, 255, 0.25) inset;
+    box-sizing: border-box;
+}
+
+.form-main-title {
+    color: #FFF;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+/* --- 5.2 Grid System --- */
+.edit-form-grid {
+    display: grid;
+    width: 100%;
+    row-gap: 20px;
+    column-gap: 20px;
+    align-self: stretch;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); 
+}
+
+.form-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-self: stretch;
+}
+
+/* Specific Grid Placements */
+.field-row-3 {
+    grid-row: 3 / span 1;
+    grid-column: 1 / span 1;
+    justify-self: stretch;
+}
+
+.form-item.radio-special {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; 
+    grid-row: 5;
+    grid-column: 2;
+}
+
+.form-submit-area {
+    grid-column: span 2; 
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* --- 5.3 Inputs & Labels --- */
+.form-label {
+    color: #A0AEC0;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.input-container {
+    display: flex;
+    height: 54px;
+    padding: 16px 20px;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+    border-radius: 8px;
+    border: 1px solid #616161;             
+    background: rgba(23, 27, 28, 0.80);    
+    box-sizing: border-box;
+}
+
+.input-container.disabled {
+    background: #111;
+    opacity: 0.6;
+}
+
+.input-field {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 15px;
+}
+
+/* Select Dropdown Indicator */
+.select-type::after {
+    content: '';
+    width: 12px;
+    height: 8px;
+    background: url('/static/img/icons/mypage/down-arrow.svg') no-repeat center;
+    position: absolute;
+    right: 20px;
+}
+
+/* Inner Elements (Buttons & Icons) */
+.btn-inner-action {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 1px solid #0DEB70;
+    background: transparent;
+    color: #0DEB70;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.icon-eye {
+    width: 20px;
+    height: 20px;
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+/* --- 5.4 Custom Radio Buttons --- */
+.radio-row-container {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    align-self: stretch;
+    height: 54px; 
+    grid-row: 5 / span 1;
+    grid-column: 2 / span 1;
+}
+
+.radio-content-wrapper {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    width: 100%;
+    height: 54px; 
+}
+
+.radio-selection-group, .radio-options-group, .radio-group {
+    display: flex;
+    align-items: center;
+    gap: 32px; 
+}
+
+.custom-radio-item, .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #fff;
+}
+
+.custom-radio-item input { display: none; }
+
+.radio-main-label, .radio-label-name, .radio-text {
+    color: var(--Foundation-Grey-grey-100, #CECECE);
+    font-family: 'Pretendard', sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+/* SVG Radio Icons */
+.radio-svg-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    transition: background-image 0.2s ease;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23CECECE'/%3E%3Cpath d='M17.9034 10.0295C17.8338 10.2139 17.7283 10.3829 17.5932 10.5267L11.9495 16.5269C11.6813 16.8116 11.3122 16.9808 10.9208 16.9985C10.5294 17.0161 10.1466 16.8808 9.85363 16.6214L6.46833 13.6213C6.18527 13.3532 6.01781 12.9859 6.00134 12.597C5.98487 12.2081 6.12066 11.8281 6.38004 11.5371C6.63942 11.2462 7.00207 11.0672 7.39139 11.0379C7.7807 11.0086 8.16618 11.1314 8.46641 11.3802L10.7579 13.4098L15.3965 8.47459C15.5317 8.33078 15.6939 8.21493 15.8739 8.13363C16.054 8.05234 16.2484 8.0072 16.4459 8.00079C16.6435 7.99439 16.8404 8.02684 17.0253 8.09629C17.2103 8.16574 17.3797 8.27084 17.524 8.40559C17.6682 8.54033 17.7844 8.70207 17.866 8.88159C17.9475 9.06111 17.9928 9.25488 17.9992 9.45184C18.0056 9.6488 17.9731 9.84509 17.9034 10.0295Z' fill='%23EFEFEF'/%3E%3C/svg%3E");
+}
+.custom-radio-item input:checked + .radio-svg-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='11.5' fill='%23B4F9D3' stroke='%230DEB70'/%3E%3Cpath d='M17.9034 10.0295C17.8338 10.2139 17.7283 10.3829 17.5932 10.5267L11.9495 16.5269C11.6813 16.8116 11.3122 16.9808 10.9208 16.9985C10.5294 17.0161 10.1466 16.8808 9.85363 16.6214L6.46833 13.6213C6.18527 13.3532 6.01781 12.9859 6.00134 12.597C5.98487 12.2081 6.12066 11.8281 6.38004 11.5371C6.63942 11.2462 7.00207 11.0672 7.39139 11.0379C7.7807 11.0086 8.16618 11.1314 8.46641 11.3802L10.7579 13.4098L15.3965 8.47459C15.5317 8.33078 15.6939 8.21493 15.8739 8.13363C16.054 8.05234 16.2484 8.0072 16.4459 8.00079C16.6435 7.99439 16.8404 8.02684 17.0253 8.09629C17.2103 8.16574 17.3797 8.27084 17.524 8.40559C17.6682 8.54033 17.7844 8.70207 17.866 8.88159C17.9475 9.06111 17.9928 9.25488 17.9992 9.45184C18.0056 9.6488 17.9731 9.84509 17.9034 10.0295Z' fill='%230DEB70'/%3E%3C/svg%3E");
+}
+
+/* --- 5.5 Submit Button --- */
+.btn-submit-green {
+    display: flex;
+    width: 256px;
+    height: 54px;
+    padding: 8px 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(204, 240, 250, 0.03);
+    background: #0DEB70; 
+    color: #000;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-submit-green:hover { opacity: 0.9; }
+
+.btn-icon { 
+    display: flex;
+    width: 24px;
+    height: 24px;
+    justify-content: center;
+    align-items: center; 
+}
+
+
+/* ==========================================================================
+   [SPECIFIC TO: mypage-edit.css]
+   PART 6: MOBILE TABS (Exclusive to Edit Profile Page)
+   ========================================================================== */
+.mobile-tab-header {
+    display: none; 
+}
+
+
+/* ==========================================================================
+   MEDIA QUERIES (Mobile & Responsive)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    /* --- [EXTRACTABLE TO: mypage-layout.css] (Mobile Common) --- */
+    .app-main { margin-left: 0 !important; padding: 16px 40px !important; }
+    .sub-container { flex-direction: column; }
+    .mypage-left-menu {
+        width: 100% !important;
+        padding: 24px 16px !important;
+        margin-bottom: 24px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 24px;
+        box-shadow: 0 1px 1px 0 rgba(255, 255, 255, 0.25) inset;
+        box-sizing: border-box;
+    }
+    .profile-section { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; width: 100%; }
+    .profile-info-row { flex-direction: row; gap: 16px; margin-bottom: 20px; }
+    .profile-action-btns { width: 100%; display: flex; gap: 8px; }
+    .menu-divider, .menu-group, .menu-group-single { display: none !important; }
+    .my-page-title { font-size: 24px; }
+
+
+    /* --- [SPECIFIC TO: mypage-edit.css] (Mobile Edit Profile) --- */
+    .edit-info-card {
+        padding: 24px 16px;
+        border-radius: 16px;
+    }
+
+    .edit-form-grid {
+        grid-template-columns: 1fr !important; 
+    }
+
+    .form-submit-area,
+    .form-item.radio-special {
+        grid-column: span 1 !important;
+        grid-row: auto !important;
+    }
+
+    .form-item.radio-special, 
+    .field-row-3 {
+        grid-row: auto;    
+        grid-column: auto; 
+    }
+
+    .btn-submit-green {
+        width: 100% !important;
+    }
+
+    .radio-row-container {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        height: auto;
+        gap: 12px;
+        grid-column: 1 / -1 !important; 
+        grid-row: auto !important;
+    }
+
+    .form-item.radio-special label[style*="visibility: hidden"] {
+        display: none; 
+    }
+    
+    .radio-content-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        height: auto;
+        gap: 16px;
+        margin-top: 8px;
+    }
+
+    /* Mobile Tabs Setup */
+    .mobile-tab-header {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-bottom: 24px;
+    }
+
+    .mobile-tab-row {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        align-self: stretch;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.17);
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none; 
+    }
+    .mobile-tab-row::-webkit-scrollbar { display: none; }
+
+    .tab-item {
+        color: #FFF;
+        font-family: 'Pretendard', sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%; 
+        opacity: 0.7;
+        text-decoration: none;
+        position: relative;
+        padding-bottom: 12px;
+    }
+
+    .tab-item.active {
+        font-weight: 700;
+        line-height: normal;
+        opacity: 1; 
+    }
+
+    .tab-item.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px; 
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: #0DEB70;
+    }
+
+    .tab-level-2-container {
+        display: flex;
+        width: 100%;
+        max-width: 472px; 
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px; 
+        padding-top: 16px; 
+    }
+
+    .tab-pill {
+        display: flex;
+        padding: 12px 20px;
+        align-items: center;
+        gap: 8px;
+        border-radius: 100px;
+        background: rgba(255, 255, 255, 0.10); 
+        color: #0DEB70; 
+        font-family: 'Pretendard', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500; 
+        line-height: normal;
+        text-decoration: none;
+    }
+}

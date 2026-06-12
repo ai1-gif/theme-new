@@ -1,0 +1,55 @@
+<header class="app-header">
+    <script src="/static/js/components/language-dropdown.js"></script>
+    
+    <div class="header-left">
+        <button class="btn-icon sidebar-toggle">
+            <img src="/static/img/icons/common/common-hamberg.svg" alt="Menu" width="24" height="24">
+        </button>
+
+        <div class="logo-area" style="display: flex; align-items: center; gap: 2px; cursor: pointer;" onclick="location.href='index.html'">
+            <img src="/static/img/dark_logo_ddg.svg" alt="Logo">
+        </div>
+
+        <div class="header-shortcuts">
+            <a href="index.html" class="shortcut-link">
+                <img src="/static/img/icons/common/common-thunder.svg">
+                인기게임
+            </a>
+            <a href="index.html" class="shortcut-link is-green">
+                <img src="/static/img/icons/common/common-game-green.svg">
+                신규 게임
+            </a>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <a href="#" class="social-icon-link">
+            <img src="/static/img/icons/sns/sns-telegram.svg" width="40" height="40">
+        </a>
+        <a href="join.html">
+        <button class="btn btn-tiny btn-outline-white">
+            <img src="/static/img/icons/common/common-toleft.svg">
+            로그인
+        </button>
+        </a>
+
+        <button class="btn btn-tiny btn-primary">
+            회원가입
+        </button>
+
+        <div class="lang-dropdown-wrapper">
+            <button class="lang-toggle" id="langToggle">
+                <div class="lang-current">
+                    <img src="/static/img/flags/flags-kr.svg" alt="KR" class="lang-flag">
+                    <span class="lang-text">한국어</span>
+                </div>
+                <img src="/static/img/icons/common/common-small-arrow-down.svg">
+            </button>
+            
+            <ul class="lang-menu" id="langMenu">
+                <li data-lang="kr"><img src="/static/img/flags/flags-kr.svg" class="lang-flag"> <span>한국어</span></li>
+                <li data-lang="en"><img src="/static/img/flags/flags-us.svg" class="lang-flag"> <span>English</span></li>
+            </ul>
+        </div>
+    </div>
+</header>

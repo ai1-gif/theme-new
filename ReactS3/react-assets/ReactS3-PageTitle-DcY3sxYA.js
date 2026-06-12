@@ -1,0 +1,1 @@
+import{t as e}from"./ReactS3-vendor-2gaZ57Wk.js";var t=e(`h2`,{target:`e7acdsb0`})({name:`1fbs4xz`,styles:`color:var(--white);font-family:'Pretendard',sans-serif;font-size:28px;font-weight:700;margin:0`});export{t};
